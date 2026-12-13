@@ -39,18 +39,9 @@ header{display:flex;gap:10px;align-items:center;padding:14px 28px}
 .search input:focus{border-color:var(--ac);outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 25%,transparent)}
 .search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:.74rem;color:var(--tx2);border:1px solid var(--bd);border-radius:5px;padding:1px 7px}
 main{flex:1;overflow-y:auto;padding:6px 28px 28px;scroll-behavior:smooth}
-.hero{display:grid;grid-template-columns:1fr auto;gap:18px 32px;align-items:end;margin:8px 0 30px}
+.hero{margin:8px 0 30px}
 .hero h1{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:700;letter-spacing:-.03em;line-height:1.1}
 .hero p{color:var(--tx2);margin-top:6px;text-transform:capitalize}
-.stats{display:flex;gap:22px}
-.stats div{display:flex;flex-direction:column}
-.stats b{font-size:1.7rem;line-height:1;letter-spacing:-.02em}
-.stats small{color:var(--tx2);font-size:.8rem;margin-top:4px}
-.stats .u b{color:var(--up)}.stats .d b{color:var(--down)}
-.pulse{grid-column:1/-1;display:flex;gap:4px;height:34px}
-.pulse i{flex:1;border-radius:5px;background:var(--wait);opacity:.55;min-width:6px;transition:background .3s}
-.pulse i.up{background:var(--up);opacity:1}.pulse i.down{background:var(--down);opacity:1}
-.pnote{grid-column:1/-1;color:var(--tx2);font-size:.8rem;margin-top:-8px}
 section{margin-bottom:30px}
 h2{font-size:.98rem;font-weight:650;margin-bottom:12px;display:flex;gap:10px;align-items:center}
 h2 i{color:var(--tx2)}h2 span{font-weight:400;color:var(--tx2);font-size:.84rem}
@@ -88,7 +79,7 @@ footer kbd{border:1px solid var(--bd);border-radius:4px;padding:0 5px;font:inher
  aside.open{transform:none;box-shadow:var(--sh)}
  aside.open~.scrim{display:block;position:fixed;inset:0;background:#0009;z-index:10}
  #menu{display:block}header{padding:10px 14px}main{padding:4px 14px 24px}.search kbd{display:none}
- .hero{grid-template-columns:1fr}.grid.list .meta{display:none}
+ .grid.list .meta{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -190,10 +181,7 @@ const sec = (t,ic,arr) => arr.length ? `<section><h2><i class="fa-solid ${ic}"><
 function hero(){
  const h = new Date().getHours(), g = h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches';
  const d = new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
- return `<div class="hero"><div><h1>${g}, equipo de TI</h1><p>${d}</p></div>
-  <div class="stats" id="stats"></div>
-  <div class="pulse" id="pulse" role="img" aria-label="Estado de los servicios monitoreados">${probes.map(l=>`<i data-s="${l.id}"></i>`).join('')}</div>
-  <div class="pnote" id="pnote"></div></div>`;
+ return `<div class="hero"><div><h1>${g}, equipo de TI</h1><p>${d}</p></div></div>`;
 }
 function render(){
  let h = '';
@@ -207,7 +195,7 @@ function render(){
  } else {
   h = sec(CATS[cat][0],CATS[cat][1],L.filter(l=>l.c===cat));
  }
- h += `<footer><span>Última revisión de enlaces: ${REVISION}</span><span><kbd>/</kbd> o <kbd>Ctrl</kbd>+<kbd>K</kbd> buscar</span><span><kbd>↑</kbd> <kbd>↓</kbd> moverse</span><span><kbd>Enter</kbd> abrir</span><span><kbd>Esc</kbd> limpiar</span></footer>`;
+ h += `<footer><span>Última revisión de enlaces: ${REVISION}</span><span>Realizado por: JLRG</span><span><kbd>/</kbd> o <kbd>Ctrl</kbd>+<kbd>K</kbd> buscar</span><span><kbd>↑</kbd> <kbd>↓</kbd> moverse</span><span><kbd>Enter</kbd> abrir</span><span><kbd>Esc</kbd> limpiar</span></footer>`;
  $('main').innerHTML = h;
  $('view').firstElementChild.className = 'fa-solid '+(list?'fa-table-cells-large':'fa-list');
  sel = 0; mark(); paint();
@@ -226,14 +214,6 @@ function paint(){
   d.className = 'st '+(s?(s.ok?'up':'down'):'wait');
   d.textContent = s?(s.ok?`En línea, ${s.ms} ms`:'Sin respuesta'):'Comprobando…';
  });
- document.querySelectorAll('[data-s]').forEach(d=>{
-  const s = status[d.dataset.s], l = L.find(x=>x.id===d.dataset.s);
-  d.className = s?(s.ok?'up':'down'):'';
-  d.title = l.n+': '+(s?(s.ok?`en línea, ${s.ms} ms`:'sin respuesta'):'comprobando…');
- });
- const up = probes.filter(l=>status[l.id]?.ok).length, down = probes.filter(l=>status[l.id]&&!status[l.id].ok).length;
- const stats = $('stats'); if(stats) stats.innerHTML = `<div class="u"><b>${up}</b><small>en línea</small></div><div class="d"><b>${down}</b><small>sin respuesta</small></div><div><b>${probes.length}</b><small>monitoreados</small></div>`;
- const n = $('pnote'); if(n) n.textContent = last ? 'Última revisión a las '+last.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'})+'. Se actualiza solo cada 5 minutos.' : 'Revisando servicios…';
 }
 async function ping(l){
  const t = performance.now();
