@@ -1,242 +1,662 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Centro de Gestión de TI</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<style>
-:root{--bg:#0f172a;--side:#162033;--card:#1e293b;--hover:#2b3a52;--tx:#f8fafc;--tx2:#a9b6cb;--ac:#60a5fa;--bd:#2f3d55;--up:#22c55e;--down:#ef4444}
-[data-theme=light]{--bg:#f1f5f9;--side:#fff;--card:#fff;--hover:#e8eef6;--tx:#0f172a;--tx2:#475569;--ac:#2563eb;--bd:#cbd5e1;--up:#15803d;--down:#b91c1c}
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%}
-body{background:var(--bg);color:var(--tx);font:15px/1.4 "Segoe UI",system-ui,sans-serif;display:flex}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-aside{width:244px;flex-shrink:0;background:var(--side);border-right:1px solid var(--bd);display:flex;flex-direction:column;height:100%;transition:transform .2s;z-index:20}
-.brand{padding:18px 20px;font-weight:700;font-size:1.1rem;display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--bd)}
-.brand i{color:var(--ac)}
-nav{flex:1;overflow-y:auto;padding:10px 0}
-nav button{width:100%;display:flex;align-items:center;gap:12px;padding:11px 20px;color:var(--tx2);text-align:left;border-left:4px solid transparent}
-nav button:hover{background:var(--hover);color:var(--tx)}
-nav button[aria-current=true]{color:var(--ac);border-left-color:var(--ac);background:var(--hover)}
-nav button i{width:18px;text-align:center}
-nav button span{margin-left:auto;font-size:.78rem}
-.sfoot{padding:12px 20px;border-top:1px solid var(--bd);font-size:.8rem;color:var(--tx2)}
-.sfoot button{color:var(--tx2);text-decoration:underline;font-size:.8rem}
-.col{flex:1;min-width:0;display:flex;flex-direction:column;height:100%}
-header{display:flex;gap:10px;align-items:center;padding:12px 24px;border-bottom:1px solid var(--bd);background:var(--side)}
-.ib{width:40px;height:40px;border-radius:8px;border:1px solid var(--bd);color:var(--tx2);flex-shrink:0}
-.ib:hover{background:var(--hover);color:var(--tx)}
-#menu{display:none}
-.search{flex:1;max-width:560px;position:relative}
-.search i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--tx2)}
-.search input{width:100%;height:40px;padding:0 54px 0 40px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
-.search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:.75rem;color:var(--tx2);border:1px solid var(--bd);border-radius:4px;padding:1px 6px}
-main{flex:1;overflow-y:auto;padding:24px}
-section{margin-bottom:28px}
-h2{font-size:1rem;font-weight:600;color:var(--tx2);margin-bottom:12px;display:flex;gap:8px;align-items:center}
-h2 span{font-weight:400;font-size:.85rem;opacity:.8}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
-.card{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:8px;display:flex}
-.card:hover{background:var(--hover);border-color:var(--c)}
-.lnk{flex:1;min-width:0;display:flex;align-items:center;gap:14px;padding:16px 46px 16px 16px;color:inherit;text-decoration:none}
-.ic{width:46px;height:46px;border-radius:8px;display:grid;place-items:center;font-size:1.3rem;flex-shrink:0;color:var(--c);background:color-mix(in srgb,var(--c) 18%,transparent)}
-.inf{min-width:0;display:flex;flex-direction:column}
-.inf b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.inf small{color:var(--tx2);font-size:.85rem}
-.inf em{font-style:normal;font-size:.75rem;color:#f59e0b;margin-top:2px}
-.dot{position:absolute;right:14px;bottom:14px;width:9px;height:9px;border-radius:50%;background:var(--tx2);opacity:.5}
-.dot.up{background:var(--up);opacity:1}.dot.down{background:var(--down);opacity:1}
-.fav{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:6px;color:var(--tx2);opacity:.55}
-.fav:hover,.fav.on{opacity:1}.fav.on{color:#eab308}
-.empty{color:var(--tx2);padding:30px 0}
-footer{color:var(--tx2);font-size:.82rem;display:flex;gap:16px;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--bd)}
-footer i{color:var(--up)}
-.scrim{display:none}
-@media(max-width:820px){
- aside{position:fixed;left:0;top:0;transform:translateX(-100%)}
- aside.open{transform:none}
- aside.open~.scrim{display:block;position:fixed;inset:0;background:#0008;z-index:10}
- #menu{display:block}header{padding:10px 14px}main{padding:16px 14px}.search kbd{display:none}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows 11 Tech Manager</title>
+    <!-- Iconos Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Librerías para generar PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.12/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.12/vfs_fonts.min.js"></script>
+    <style>
+        :root {
+            --bg-dark: #1e1e2f;
+            --bg-card: #2a2a40;
+            --bg-card-hover: #35354f;
+            --accent: #0078D4;
+            --accent-glow: #00a2ff;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0c0;
+            --border-color: #3f3f5a;
+            --success: #28a745;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Roboto', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        /* Encabezado */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .logo i {
+            color: var(--accent);
+            filter: drop-shadow(0 0 8px var(--accent-glow));
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* Botones */
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #0060a8;
+            box-shadow: 0 0 12px var(--accent-glow);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--bg-card-hover);
+            color: var(--text-primary);
+            border-color: var(--accent);
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #1e7e34;
+            box-shadow: 0 0 12px rgba(40, 167, 69, 0.5);
+        }
+
+        .btn-sm {
+            padding: 0.3rem 0.6rem;
+            font-size: 0.8rem;
+        }
+
+        /* Barra de herramientas de selección */
+        .selection-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            background-color: var(--bg-card);
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .selection-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .selection-info i {
+            color: var(--accent);
+        }
+
+        /* Cuadrícula de tarjetas */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .card-header i {
+            font-size: 1.4rem;
+            color: var(--accent);
+            width: 2rem;
+            text-align: center;
+        }
+
+        .card-header h2 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .card-body {
+            padding: 1rem 1.5rem;
+        }
+
+        /* Elementos de la lista de acciones */
+        .action-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .action-item:last-child {
+            border-bottom: none;
+        }
+
+        .action-checkbox {
+            margin-top: 0.2rem;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .action-content {
+            flex-grow: 1;
+        }
+
+        .action-title {
+            font-weight: 500;
+            font-size: 0.95rem;
+            margin-bottom: 0.2rem;
+            color: var(--text-primary);
+        }
+
+        .action-desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.4rem;
+        }
+
+        .command-box {
+            display: flex;
+            align-items: center;
+            background-color: #15151f;
+            border-radius: 6px;
+            padding: 0.4rem 0.8rem;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.8rem;
+            color: #e0e0e0;
+            border: 1px solid #2f2f45;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .command-box code {
+            flex-grow: 1;
+            margin-right: 0.5rem;
+            color: #7ec8ff;
+        }
+
+        .copy-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 0.2rem;
+            transition: color 0.2s;
+            flex-shrink: 0;
+        }
+
+        .copy-btn:hover {
+            color: var(--accent);
+        }
+
+        /* Estilos para atajos de teclado (kbd) */
+        .kbd-group {
+            display: flex;
+            gap: 0.3rem;
+            flex-wrap: wrap;
+        }
+
+        kbd {
+            background-color: #15151f;
+            border-radius: 4px;
+            border: 1px solid #3f3f5a;
+            padding: 0.1rem 0.4rem;
+            font-family: 'Consolas', monospace;
+            font-size: 0.75rem;
+            color: #e0e0e0;
+            box-shadow: 0 1px 0 rgba(0,0,0,0.5);
+        }
+
+        /* Mensaje de notificación */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: var(--success);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.3s, transform 0.3s;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            .grid-container { grid-template-columns: 1fr; }
+            header { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
 </head>
 <body>
-<aside id="side">
- <div class="brand"><i class="fa-solid fa-server"></i><span>Gestión TI</span></div>
- <nav id="nav" aria-label="Categorías"></nav>
- <div class="sfoot"><button id="reset" type="button">Borrar datos guardados</button></div>
-</aside>
-<div class="scrim" id="scrim"></div>
-<div class="col">
- <header>
-  <button class="ib" id="menu" aria-label="Abrir menú"><i class="fa-solid fa-bars"></i></button>
-  <label class="search"><i class="fa-solid fa-magnifying-glass"></i>
-   <input id="q" type="search" placeholder="Buscar herramienta o enlace…" autocomplete="off" aria-label="Buscar"><kbd>/</kbd></label>
-  <button class="ib" id="theme" aria-label="Cambiar tema"><i class="fa-solid fa-circle-half-stroke"></i></button>
- </header>
- <main id="main"></main>
-</div>
 
-<script>
-/* ===== CONFIGURACIÓN ===== */
-const REVISION = '16/11/2026';            // Edita esta fecha cuando actualices los enlaces
-const RDP = { host: '', user: '' };       // Déjalos vacíos: el navegador los pedirá una vez y los recordará en ese equipo
-const LS = 'https://datastudio.google.com/u/0/reporting/';
+    <header>
+        <div class="logo">
+            <i class="fa-brands fa-windows"></i>
+            <div>Windows 11 <span>Tech Manager</span></div>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-secondary" id="btnDeselectAll">
+                <i class="fa-regular fa-square"></i> Deseleccionar Todo
+            </button>
+            <button class="btn btn-primary" id="btnGeneratePDF">
+                <i class="fa-solid fa-file-pdf"></i> Generar Informe PDF
+            </button>
+        </div>
+    </header>
 
-/* Categorías: clave -> [nombre, icono] */
-const CATS = {
- ops:['Operación','fa-briefcase'], infra:['Infraestructura','fa-network-wired'], srv:['Servidores','fa-server'],
- soporte:['Soporte','fa-headset'], dash:['Dashboards','fa-chart-line'], ia:['Inteligencia artificial','fa-brain']
-};
+    <div class="selection-toolbar">
+        <div class="selection-info">
+            <i class="fa-solid fa-list-check"></i>
+            <span id="selectionCount">0</span> acciones seleccionadas para el informe
+        </div>
+        <button class="btn btn-secondary btn-sm" id="btnSelectAll">
+            <i class="fa-regular fa-square-check"></i> Seleccionar Todo
+        </button>
+    </div>
 
-/* Enlaces: n nombre, d descripción, u url, c categoría, i icono, k color, p=1 comprobar estado, x=1 solo red interna, a='rdp' acción */
-const L = [
- {id:'cpanel',n:'CPanel',d:'Gestión de correos',u:'https://cpanel.dermavan.mx/',c:'ops',i:'fa-user-gear',k:'#f97316',p:1},
- {id:'crm',n:'CRM Harmony',d:'Relación con clientes',u:'https://smart-scale.site/login',c:'ops',i:'fa-handshake',k:'#8b5cf6',p:1},
- {id:'cotizador',n:'Cotizador',d:'Presupuestos y cotizaciones',u:'https://cotizadordermavan.onrender.com/login',c:'ops',i:'fa-calculator',k:'#22c55e',p:1},
- {id:'powerbi',n:'Power BI',d:'Vistas Dermavan',u:'https://app.powerbi.com/',c:'ops',i:'fa-chart-pie',k:'#eab308'},
- {id:'drive',n:'Google Drive',d:'Archivos compartidos',u:'https://drive.google.com/drive/u/0/my-drive',c:'ops',i:'fa-brands fa-google-drive',k:'#0ea5e9'},
- {id:'issues',n:'Control de issues CRM',d:'Hoja de seguimiento',u:'https://docs.google.com/spreadsheets/d/15K6thzDSZ8GRt6hZdEPacI_OGd1Q-FqVS4NsTeNRtM0/edit?gid=0#gid=0',c:'ops',i:'fa-table',k:'#22c55e'},
- {id:'popl',n:'Portal POPL',d:'Accesorios y tarjetas',u:'https://dash.popl.co/accessories',c:'ops',i:'fa-id-card',k:'#ec4899'},
- {id:'lab',n:'DermavanLab',d:'Plataforma de cursos',u:'https://dermavanlab.com/login/index.php',c:'ops',i:'fa-book',k:'#f43f5e',p:1},
+    <div class="grid-container" id="cardsContainer">
+        <!-- Las tarjetas se generarán dinámicamente con JS -->
+    </div>
 
- {id:'inston',n:'Instant On',d:'Monitoreo de WiFi y switches',u:'https://portal.instant-on.hpe.com/login',c:'infra',i:'fa-wifi',k:'#06b6d4'},
- {id:'kyocera',n:'Impresora Kyocera',d:'Panel web de la impresora',u:'http://192.168.1.80/',c:'infra',i:'fa-print',k:'#94a3b8',x:1},
- {id:'infra',n:'Infraestructura',d:'Reporte de infraestructura',u:LS+'27c7fc4f-2a10-4158-ad2c-6109450aab77/page/p_wcuz4aqy4d',c:'infra',i:'fa-network-wired',k:'#3b82f6'},
+    <!-- Toast de notificación -->
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-check-circle"></i>
+        <span id="toastMessage">Comando copiado</span>
+    </div>
 
- {id:'moodle',n:'Servidores Moodle',d:'Plataforma educativa (LMS)',u:'https://www.bluehost.com/my-account/login',c:'srv',i:'fa-graduation-cap',k:'#f43f5e'},
- {id:'sap',n:'Servidores SAP',d:'ERP / gestión empresarial',u:'https://www.bluehost.com/my-account/login',c:'srv',i:'fa-server',k:'#6366f1'},
- {id:'rdp',n:'Escritorio remoto SAP',d:'Descarga el acceso .rdp',u:'#',a:'rdp',c:'srv',i:'fa-desktop',k:'#14b8a6'},
+    <script>
+        // --- DEFINICIÓN DE DATOS ---
+        const sections = [
+            {
+                id: 'rendimiento',
+                title: 'Optimización y Rendimiento',
+                icon: 'fa-solid fa-rocket',
+                actions: [
+                    { id: 'sfc', title: 'Comprobar Archivos del Sistema (SFC)', desc: 'Escanea y repara archivos de sistema corruptos.', command: 'sfc /scannow' },
+                    { id: 'dism', title: 'Reparar Imagen del Sistema (DISM)', desc: 'Restaura la imagen de Windows desde una fuente en línea.', command: 'DISM /Online /Cleanup-Image /RestoreHealth' },
+                    { id: 'cleanmgr', title: 'Liberador de Espacio en Disco', desc: 'Abre la herramienta para eliminar archivos temporales.', command: 'cleanmgr' },
+                    { id: 'chkdsk', title: 'Comprobar Disco (CHKDSK)', desc: 'Verifica y repara errores en la unidad C: (requiere reinicio).', command: 'chkdsk C: /F' },
+                    { id: 'msconfig', title: 'Configuración del Sistema', desc: 'Administra servicios y programas de inicio.', command: 'msconfig' },
+                ]
+            },
+            {
+                id: 'seguridad',
+                title: 'Seguridad y Antivirus',
+                icon: 'fa-solid fa-shield-halved',
+                actions: [
+                    { id: 'defender_quick', title: 'Escaneo Rápido de Defender', desc: 'Análisis rápido de las áreas más críticas.', command: 'MpCmdRun.exe -Scan -ScanType 1' },
+                    { id: 'defender_full', title: 'Escaneo Completo de Defender', desc: 'Análisis exhaustivo de todo el sistema.', command: 'MpCmdRun.exe -Scan -ScanType 2' },
+                    { id: 'defender_offline', title: 'Escaneo Sin Conexión (Recomendado)', desc: 'El análisis más profundo, se ejecuta antes de iniciar Windows.', command: 'windowsdefender://wdoscan/' },
+                    { id: 'defender_ui', title: 'Abrir Seguridad de Windows', desc: 'Abre directamente la interfaz de protección antivirus.', command: 'windowsdefender://Threat/' },
+                ]
+            },
+            {
+                id: 'red',
+                title: 'Red y Conectividad',
+                icon: 'fa-solid fa-network-wired',
+                actions: [
+                    { id: 'flushdns', title: 'Liberar Caché DNS', desc: 'Soluciona problemas de resolución de nombres de dominio.', command: 'ipconfig /flushdns' },
+                    { id: 'winsock', title: 'Restablecer Winsock', desc: 'Restablece el catálogo de sockets de Windows.', command: 'netsh winsock reset' },
+                    { id: 'tcpip', title: 'Restablecer Pila TCP/IP', desc: 'Restablece la configuración de IP a su estado original.', command: 'netsh int ip reset' },
+                    { id: 'ip_renew', title: 'Renovar Dirección IP', desc: 'Libera y solicita una nueva dirección IP al DHCP.', command: 'ipconfig /release & ipconfig /renew' },
+                ]
+            },
+            {
+                id: 'mantenimiento',
+                title: 'Mantenimiento del Sistema',
+                icon: 'fa-solid fa-screwdriver-wrench',
+                actions: [
+                    { id: 'dism_cleanup', title: 'Limpiar Componentes de Windows', desc: 'Elimina archivos de actualizaciones antiguas.', command: 'Dism.exe /Online /Cleanup-Image /StartComponentCleanup' },
+                    { id: 'dism_resetbase', title: 'Limpiar y Resetear Base (Avanzado)', desc: 'Reduce el tamaño de WinSxS (no se puede deshacer).', command: 'DISM /Online /Cleanup-Image /StartComponentCleanup /ResetBase' },
+                    { id: 'gpupdate', title: 'Actualizar Directivas de Grupo', desc: 'Fuerza la actualización de las políticas del sistema.', command: 'gpupdate /force' },
+                ]
+            },
+            {
+                id: 'atajos',
+                title: 'Atajos de Teclado Esenciales',
+                icon: 'fa-solid fa-keyboard',
+                actions: [
+                    { id: 'shortcut_copy', title: 'Copiar', desc: 'Copia el elemento seleccionado.', keys: ['Ctrl', 'C'] },
+                    { id: 'shortcut_paste', title: 'Pegar', desc: 'Pega el contenido del portapapeles.', keys: ['Ctrl', 'V'] },
+                    { id: 'shortcut_cut', title: 'Cortar', desc: 'Corta el elemento seleccionado.', keys: ['Ctrl', 'X'] },
+                    { id: 'shortcut_undo', title: 'Deshacer', desc: 'Deshace la última acción.', keys: ['Ctrl', 'Z'] },
+                    { id: 'shortcut_lock', title: 'Bloquear Windows', desc: 'Bloquea la sesión actual.', keys: ['Win', 'L'] },
+                    { id: 'shortcut_explorer', title: 'Abrir Explorador', desc: 'Abre una nueva ventana del Explorador de Archivos.', keys: ['Win', 'E'] },
+                    { id: 'shortcut_settings', title: 'Abrir Configuración', desc: 'Abre la aplicación de Configuración de Windows.', keys: ['Win', 'I'] },
+                    { id: 'shortcut_snip', title: 'Captura de Pantalla', desc: 'Abre la herramienta de recortes.', keys: ['Win', 'Shift', 'S'] },
+                    { id: 'shortcut_taskmgr', title: 'Administrador de Tareas', desc: 'Abre el Administrador de Tareas.', keys: ['Ctrl', 'Shift', 'Esc'] },
+                ]
+            }
+        ];
 
- {id:'ayuda',n:'Mesa de ayuda',d:'Tickets y soporte',u:'https://jlrg2026.github.io/incidentes/',c:'soporte',i:'fa-headset',k:'#14b8a6',p:1},
- {id:'kb',n:'Knowledge Base',d:'Base de conocimiento',u:'https://jlrg2026.github.io/kb2026/',c:'soporte',i:'fa-book-open',k:'#3b82f6',p:1},
- {id:'inv',n:'Inventario',d:'Control de dispositivos y equipos',u:'https://jlrg2026.github.io/inventario/',c:'soporte',i:'fa-boxes-stacked',k:'#10b981',p:1},
- {id:'check',n:'Checklist A/B/C',d:'Revisiones periódicas',u:'https://jlrg2026.github.io/checklist/',c:'soporte',i:'fa-list-check',k:'#f97316',p:1},
- {id:'dexterity',n:'Tickets SAP (Dexterity)',d:'Soporte del proveedor SAP',u:'http://soporte.dexterity.com.mx/open.php',c:'soporte',i:'fa-ticket',k:'#6366f1'},
+        // --- RENDERIZADO DE LA INTERFAZ ---
+        const cardsContainer = document.getElementById('cardsContainer');
+        const selectionCountSpan = document.getElementById('selectionCount');
 
- {id:'d-backups',n:'Backups de laptops',d:'Dashboard',u:LS+'7968754d-7813-4e17-bb49-f0927fcb4a27/page/C4tsD',c:'dash',i:'fa-hard-drive',k:'#8b5cf6'},
- {id:'d-correo',n:'Correo electrónico',d:'Dashboard',u:LS+'ad6b5923-0485-4232-94ad-1a45f69d0db9/page/USr9C',c:'dash',i:'fa-envelope',k:'#3b82f6'},
- {id:'d-crm',n:'CRM',d:'Dashboard',u:LS+'c8f9310e-3581-4056-a684-7cdfcacb6350/page/RLWeD?s=tNkzGFHoeD4',c:'dash',i:'fa-handshake',k:'#ec4899'},
- {id:'d-dominios',n:'Dominios',d:'Dashboard',u:'https://jlrg2026.github.io/dominios/',c:'dash',i:'fa-globe',k:'#eab308'},
- {id:'d-disp',n:'iPads y laptops',d:'Inventario de dispositivos móviles',u:LS+'699b2ec3-0afb-473d-88be-65c613bc4051/page/cNt9C',c:'dash',i:'fa-tablet-screen-button',k:'#84cc16'},
- {id:'d-lic',n:'Licencias',d:'Dashboard de licencias de software',u:'https://jlrg2026.github.io/licencias/',c:'dash',i:'fa-key',k:'#0ea5e9'},
- {id:'d-wifi',n:'WiFi',d:'Dashboard',u:LS+'27c7fc4f-2a10-4158-ad2c-6109450aab77/page/UrKCD',c:'dash',i:'fa-wifi',k:'#06b6d4'},
- {id:'d-asistencia',n:'Dashboard Asistencia',d:'Control de asistencia',u:'https://jlrg2026.github.io/asistencia',c:'dash',i:'fa-calendar-check',k:'#f97316'},
+        function renderCards() {
+            cardsContainer.innerHTML = '';
+            sections.forEach(section => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-header">
+                        <i class="${section.icon}"></i>
+                        <h2>${section.title}</h2>
+                    </div>
+                    <div class="card-body" id="body-${section.id}">
+                        <!-- Acciones se insertan aquí -->
+                    </div>
+                `;
+                cardsContainer.appendChild(card);
 
- {id:'deepseek',n:'DeepSeek',d:'Asistente de IA',u:'https://chat.deepseek.com/',c:'ia',i:'fa-brain',k:'#3b82f6'},
- {id:'chatgpt',n:'ChatGPT',d:'Asistente de IA',u:'https://chat.openai.com/',c:'ia',i:'fa-comment-dots',k:'#22c55e'}
-];
+                const body = document.getElementById(`body-${section.id}`);
+                section.actions.forEach(action => {
+                    const actionEl = document.createElement('div');
+                    actionEl.className = 'action-item';
 
-/* ===== ALMACENAMIENTO (tolera que esté bloqueado) ===== */
-const st = {
- get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch{return d}},
- set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}},
- del(k){try{localStorage.removeItem(k)}catch{}}
-};
-let favs = st.get('ti_favs',[]), hits = st.get('ti_hits',{}), cat = 'all', q = '';
-const status = {};
-const $ = id => document.getElementById(id);
-const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+                    // Checkbox
+                    const checkbox = document.createElement('input');
+                    checkbox.type = 'checkbox';
+                    checkbox.className = 'action-checkbox';
+                    checkbox.dataset.actionId = action.id;
+                    checkbox.dataset.section = section.title;
+                    checkbox.dataset.title = action.title;
+                    checkbox.dataset.desc = action.desc || '';
+                    if (action.command) checkbox.dataset.command = action.command;
+                    if (action.keys) checkbox.dataset.keys = JSON.stringify(action.keys);
 
-/* ===== RENDER ===== */
-const card = l => `<div class="card" style="--c:${l.k}">
- <a class="lnk" data-id="${l.id}" ${l.a?`data-a="${l.a}" href="#"`:`href="${l.u}" target="_blank" rel="noopener noreferrer"`} title="${l.d}">
-  <span class="ic"><i class="fa-solid ${l.i}"></i></span>
-  <span class="inf"><b>${l.n}</b><small>${l.d}</small>${l.x?'<em>Solo red interna</em>':''}</span>
-  ${l.p?`<span class="dot" data-p="${l.id}" title="Comprobando…"></span>`:''}
- </a>
- <button class="fav ${favs.includes(l.id)?'on':''}" data-f="${l.id}" aria-pressed="${favs.includes(l.id)}" aria-label="${favs.includes(l.id)?'Quitar de favoritos':'Añadir a favoritos'}"><i class="fa-solid fa-star"></i></button>
-</div>`;
-const sec = (t,ic,arr) => arr.length ? `<section><h2><i class="fa-solid ${ic}"></i>${t}<span>${arr.length}</span></h2><div class="grid">${arr.map(card).join('')}</div></section>` : '';
+                    checkbox.addEventListener('change', updateSelectionCount);
 
-function render(){
- let h = '';
- if(q){
-  const r = L.filter(l => norm(l.n+' '+l.d+' '+CATS[l.c][0]).includes(q));
-  h = sec('Resultados','fa-magnifying-glass',r) || '<p class="empty">Sin resultados. Prueba con otra palabra.</p>';
- } else if(cat==='all'){
-  const top = Object.entries(hits).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]).map(e=>L.find(l=>l.id===e[0])).filter(Boolean).slice(0,6);
-  h = sec('Favoritos','fa-star',L.filter(l=>favs.includes(l.id))) + sec('Más usados','fa-clock-rotate-left',top);
-  h += Object.keys(CATS).map(c => sec(CATS[c][0],CATS[c][1],L.filter(l=>l.c===c))).join('');
- } else {
-  h = sec(CATS[cat][0],CATS[cat][1],L.filter(l=>l.c===cat));
- }
- h += `<footer><span><i class="fa-solid fa-circle-check"></i> Última revisión de enlaces: ${REVISION}</span><span>Atajos: <b>/</b> o <b>Ctrl+K</b> buscar · <b>Esc</b> limpiar · <b>Enter</b> abrir el primer resultado</span></footer>`;
- $('main').innerHTML = h;
- paintDots();
-}
-function renderNav(){
- const item = (k,n,ic,c) => `<button data-c="${k}" ${cat===k&&!q?'aria-current="true"':''}><i class="fa-solid ${ic}"></i>${n}<span>${c}</span></button>`;
- $('nav').innerHTML = item('all','Inicio','fa-house',L.length) + Object.keys(CATS).map(c=>item(c,CATS[c][0],CATS[c][1],L.filter(l=>l.c===c).length)).join('');
-}
-function paintDots(){
- document.querySelectorAll('[data-p]').forEach(d=>{
-  const s = status[d.dataset.p];
-  d.className = 'dot ' + (s===1?'up':s===0?'down':'');
-  d.title = s===1?'Responde':s===0?'Sin respuesta (puede estar dormido o caído)':'Comprobando…';
- });
-}
+                    // Contenido
+                    const content = document.createElement('div');
+                    content.className = 'action-content';
 
-/* ===== ESTADO DE SERVICIOS (ping simple, solo indica si el sitio responde) ===== */
-L.filter(l=>l.p).forEach(l=>
- fetch(l.u,{mode:'no-cors',cache:'no-store',signal:AbortSignal.timeout(7000)})
-  .then(()=>status[l.id]=1).catch(()=>status[l.id]=0).finally(paintDots));
+                    const titleEl = document.createElement('div');
+                    titleEl.className = 'action-title';
+                    titleEl.textContent = action.title;
+                    content.appendChild(titleEl);
 
-/* ===== ESCRITORIO REMOTO SIN DATOS EN EL CÓDIGO ===== */
-function rdp(){
- let h = RDP.host || st.get('ti_rdp_host',''), u = RDP.user || st.get('ti_rdp_user','');
- if(!h) h = (prompt('Servidor SAP (IP:puerto):')||'').trim();
- if(!h) return;
- if(!u) u = (prompt('Usuario (DOMINIO\\usuario):')||'').trim();
- if(!u) return;
- st.set('ti_rdp_host',h); st.set('ti_rdp_user',u);
- const url = URL.createObjectURL(new Blob([`full address:s:${h}\r\nusername:s:${u}\r\n`],{type:'application/x-rdp'}));
- const a = Object.assign(document.createElement('a'),{href:url,download:'Conexion_SAP.rdp'});
- document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-}
+                    const descEl = document.createElement('div');
+                    descEl.className = 'action-desc';
+                    descEl.textContent = action.desc;
+                    content.appendChild(descEl);
 
-/* ===== EVENTOS ===== */
-document.addEventListener('click', e => {
- const lnk = e.target.closest('.lnk');
- if(lnk){
-  hits[lnk.dataset.id] = (hits[lnk.dataset.id]||0)+1; st.set('ti_hits',hits);
-  if(lnk.dataset.a==='rdp'){ e.preventDefault(); rdp(); }
-  return;
- }
- const f = e.target.closest('.fav');
- if(f){
-  const id = f.dataset.f;
-  favs = favs.includes(id) ? favs.filter(x=>x!==id) : [...favs,id];
-  st.set('ti_favs',favs); render(); return;
- }
- const c = e.target.closest('#nav button');
- if(c){ cat = c.dataset.c; q = ''; $('q').value = ''; renderNav(); render(); $('side').classList.remove('open'); $('main').scrollTop = 0; }
-});
-$('q').addEventListener('input', e => { q = norm(e.target.value.trim()); renderNav(); render(); });
-$('q').addEventListener('keydown', e => {
- if(e.key==='Enter'){ const a = $('main').querySelector('.lnk'); if(a) a.click(); }
- if(e.key==='Escape'){ e.target.value=''; q=''; e.target.blur(); renderNav(); render(); }
-});
-document.addEventListener('keydown', e => {
- const typing = /INPUT|TEXTAREA/.test(document.activeElement.tagName);
- if((e.key==='/' && !typing) || ((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k')){ e.preventDefault(); $('q').focus(); $('q').select(); }
-});
-$('menu').onclick = () => $('side').classList.toggle('open');
-$('scrim').onclick = () => $('side').classList.remove('open');
-$('reset').onclick = () => {
- if(!confirm('¿Borrar favoritos, historial de uso y datos de escritorio remoto guardados en este navegador?')) return;
- ['ti_favs','ti_hits','ti_rdp_host','ti_rdp_user'].forEach(st.del); favs=[]; hits={}; render();
-};
+                    if (action.command) {
+                        // Comando con botón de copiar
+                        const cmdBox = document.createElement('div');
+                        cmdBox.className = 'command-box';
+                        const codeEl = document.createElement('code');
+                        codeEl.textContent = action.command;
+                        cmdBox.appendChild(codeEl);
 
-/* Tema: respeta la preferencia guardada o la del sistema */
-const setTheme = t => { document.documentElement.dataset.theme = t; st.set('ti_theme',t); };
-setTheme(st.get('ti_theme', matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
-$('theme').onclick = () => setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+                        const copyBtn = document.createElement('button');
+                        copyBtn.className = 'copy-btn';
+                        copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i>';
+                        copyBtn.title = 'Copiar comando';
+                        copyBtn.addEventListener('click', () => {
+                            navigator.clipboard.writeText(action.command).then(() => {
+                                showToast('Comando copiado al portapapeles');
+                            }).catch(() => {
+                                showToast('Error al copiar', true);
+                            });
+                        });
+                        cmdBox.appendChild(copyBtn);
+                        content.appendChild(cmdBox);
+                    } else if (action.keys) {
+                        // Atajos de teclado
+                        const kbdGroup = document.createElement('div');
+                        kbdGroup.className = 'kbd-group';
+                        action.keys.forEach(key => {
+                            const kbd = document.createElement('kbd');
+                            kbd.textContent = key;
+                            kbdGroup.appendChild(kbd);
+                        });
+                        content.appendChild(kbdGroup);
+                    }
 
-renderNav(); render();
-</script>
+                    actionEl.appendChild(checkbox);
+                    actionEl.appendChild(content);
+                    body.appendChild(actionEl);
+                });
+            });
+        }
+
+        // --- LÓGICA DE SELECCIÓN ---
+        function updateSelectionCount() {
+            const checked = document.querySelectorAll('.action-checkbox:checked').length;
+            selectionCountSpan.textContent = checked;
+        }
+
+        document.getElementById('btnSelectAll').addEventListener('click', () => {
+            document.querySelectorAll('.action-checkbox').forEach(cb => cb.checked = true);
+            updateSelectionCount();
+        });
+
+        document.getElementById('btnDeselectAll').addEventListener('click', () => {
+            document.querySelectorAll('.action-checkbox').forEach(cb => cb.checked = false);
+            updateSelectionCount();
+        });
+
+        // --- GENERACIÓN DE PDF ---
+        document.getElementById('btnGeneratePDF').addEventListener('click', () => {
+            const selectedCheckboxes = document.querySelectorAll('.action-checkbox:checked');
+            if (selectedCheckboxes.length === 0) {
+                showToast('Selecciona al menos una acción para generar el informe.', true);
+                return;
+            }
+
+            const tableBody = [
+                [{ text: 'Categoría', style: 'tableHeader' }, { text: 'Acción', style: 'tableHeader' }, { text: 'Detalle / Comando', style: 'tableHeader' }]
+            ];
+
+            selectedCheckboxes.forEach(cb => {
+                const section = cb.dataset.section;
+                const title = cb.dataset.title;
+                let detail = cb.dataset.desc || '';
+                if (cb.dataset.command) {
+                    detail += `\nComando: ${cb.dataset.command}`;
+                } else if (cb.dataset.keys) {
+                    const keys = JSON.parse(cb.dataset.keys);
+                    detail += `\nAtajo: ${keys.join(' + ')}`;
+                }
+                tableBody.push([section, title, detail]);
+            });
+
+            const docDefinition = {
+                pageSize: 'A4',
+                pageMargins: [40, 60, 40, 60],
+                header: {
+                    text: 'Informe de Gestión Técnica - Windows 11',
+                    style: 'header',
+                    margin: [40, 20, 40, 0]
+                },
+                footer: function(currentPage, pageCount) {
+                    return {
+                        text: `Página ${currentPage} de ${pageCount}`,
+                        alignment: 'center',
+                        fontSize: 9,
+                        color: '#888888',
+                        margin: [0, 10, 0, 0]
+                    };
+                },
+                content: [
+                    {
+                        text: `Fecha de generación: ${new Date().toLocaleString()}`,
+                        style: 'subheader',
+                        margin: [0, 0, 0, 20]
+                    },
+                    {
+                        table: {
+                            headerRows: 1,
+                            widths: ['auto', 'auto', '*'],
+                            body: tableBody
+                        },
+                        layout: 'lightHorizontalLines'
+                    }
+                ],
+                styles: {
+                    header: {
+                        fontSize: 18,
+                        bold: true,
+                        color: '#0078D4',
+                        alignment: 'center'
+                    },
+                    subheader: {
+                        fontSize: 12,
+                        italics: true,
+                        color: '#555555'
+                    },
+                    tableHeader: {
+                        bold: true,
+                        fontSize: 11,
+                        color: '#ffffff',
+                        fillColor: '#0078D4',
+                        alignment: 'center'
+                    }
+                },
+                defaultStyle: {
+                    fontSize: 10,
+                    columnGap: 20
+                }
+            };
+
+            pdfMake.createPdf(docDefinition).download(`Informe_Tecnico_Windows11_${Date.now()}.pdf`);
+            showToast('Informe PDF generado correctamente');
+        });
+
+        // --- TOAST (Notificación) ---
+        let toastTimeout;
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            const icon = toast.querySelector('i');
+
+            toastMessage.textContent = message;
+            if (isError) {
+                toast.style.backgroundColor = '#dc3545';
+                icon.className = 'fa-solid fa-exclamation-circle';
+            } else {
+                toast.style.backgroundColor = 'var(--success)';
+                icon.className = 'fa-solid fa-check-circle';
+            }
+
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // --- INICIALIZACIÓN ---
+        renderCards();
+        updateSelectionCount();
+    </script>
 </body>
 </html>
