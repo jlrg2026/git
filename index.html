@@ -40,8 +40,7 @@ header{display:flex;gap:10px;align-items:center;padding:14px 28px}
 .search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:.74rem;color:var(--tx2);border:1px solid var(--bd);border-radius:5px;padding:1px 7px}
 main{flex:1;overflow-y:auto;padding:6px 28px 28px;scroll-behavior:smooth}
 .hero{margin:8px 0 30px}
-.hero h1{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:700;letter-spacing:-.03em;line-height:1.1}
-.hero p{color:var(--tx2);margin-top:6px;text-transform:capitalize}
+.hero p{color:var(--tx2);text-transform:capitalize}
 section{margin-bottom:30px}
 h2{font-size:.98rem;font-weight:650;margin-bottom:12px;display:flex;gap:10px;align-items:center}
 h2 i{color:var(--tx2)}h2 span{font-weight:400;color:var(--tx2);font-size:.84rem}
@@ -179,9 +178,8 @@ const card = l => `<div class="card" style="--c:${l.k}">
 const sec = (t,ic,arr) => arr.length ? `<section><h2><i class="fa-solid ${ic}"></i>${t}<span>${arr.length}</span></h2><div class="grid ${list?'list':''}">${arr.map(card).join('')}</div></section>` : '';
 
 function hero(){
- const h = new Date().getHours(), g = h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches';
  const d = new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
- return `<div class="hero"><div><h1>${g}, equipo de TI</h1><p>${d}</p></div></div>`;
+ return `<div class="hero"><p>${d}</p></div>`;
 }
 function render(){
  let h = '';
