@@ -140,7 +140,7 @@ const L = [
  {id:'check',n:'Checklist A/B/C',d:'Revisiones periódicas',u:'https://jlrg2026.github.io/checklist/',c:'soporte',i:'fa-list-check',k:'#f97316',p:1},
  {id:'dexterity',n:'Tickets SAP (Dexterity)',d:'Soporte del proveedor SAP',u:'http://soporte.dexterity.com.mx/open.php',c:'soporte',i:'fa-ticket',k:'#6366f1'},
 
- {id:'d-backups',n:'Backups de laptops',d:'Dashboard',u:LS+'',c:'dash',i:'fa-hard-drive',k:'#8b5cf6'},
+ {id:'d-backups',n:'Backups',d:'Dashboard',u:LS,c:'dash',i:'fa-hard-drive',k:'#8b5cf6'},
  {id:'d-correo',n:'Correo electrónico',d:'Dashboard',u:LS+'ad6b5923-0485-4232-94ad-1a45f69d0db9/page/USr9C',c:'dash',i:'fa-envelope',k:'#3b82f6'},
  {id:'d-crm',n:'CRM',d:'Dashboard',u:LS+'c8f9310e-3581-4056-a684-7cdfcacb6350/page/RLWeD?s=tNkzGFHoeD4',c:'dash',i:'fa-handshake',k:'#ec4899'},
  {id:'d-dominios',n:'Dominios',d:'Dashboard',u:'https://jlrg2026.github.io/dominios/',c:'dash',i:'fa-globe',k:'#eab308'},
@@ -227,16 +227,38 @@ async function check(){
 }
 
 /* ===== ESCRITORIO REMOTO SIN DATOS EN EL CÓDIGO ===== */
+/* Guarda servidor y usuario en localStorage + cookie + window.name (triple respaldo),
+   así NO se vuelven a pedir al recargar la página ni al pulsar "Refrescar". */
+function rdpGet(k){
+ let v = st.get(k,'');
+ if(v) return String(v);
+ try{ const m = document.cookie.match(new RegExp('(?:^|;\\s*)'+k+'=([^;]*)')); if(m){ v = decodeURIComponent(m[1]); if(v) return v; } }catch{}
+ try{ const o = JSON.parse(window.name||'{}'); if(o && o[k]) return String(o[k]); }catch{}
+ return '';
+}
+function rdpSet(k,v){
+ st.set(k,v);
+ try{ document.cookie = k+'='+encodeURIComponent(v)+'; max-age=63072000; path=/; SameSite=Lax'; }catch{}
+ try{
+  let o = {}; try{ o = JSON.parse(window.name||'{}') || {}; }catch{ o = {}; }
+  o[k] = v; window.name = JSON.stringify(o);
+ }catch{}
+}
+function rdpDel(k){
+ st.del(k);
+ try{ document.cookie = k+'=; max-age=0; path=/'; }catch{}
+ try{ const o = JSON.parse(window.name||'{}') || {}; delete o[k]; window.name = JSON.stringify(o); }catch{}
+}
 function rdp(){
- let h = RDP.host || st.get('ti_rdp_host',''), u = RDP.user || st.get('ti_rdp_user','');
- if(!h) h = (prompt('Servidor SAP (IP:puerto):')||'').trim();
- if(!h) return;
- if(!u) u = (prompt('Usuario (DOMINIO\\usuario):')||'').trim();
- if(!u) return;
- st.set('ti_rdp_host',h); st.set('ti_rdp_user',u);
+ const cur = { h:String(RDP.host||rdpGet('ti_rdp_host')||'').trim(), u:String(RDP.user||rdpGet('ti_rdp_user')||'').trim() };
+ let h = cur.h, u = cur.u;
+ if(!h){ h = (prompt('Servidor SAP (IP:puerto):', cur.h)||'').trim(); if(!h) return; }
+ if(!u){ u = (prompt('Usuario (DOMINIO\\usuario):', cur.u)||'').trim(); if(!u) return; }
+ if(h!==cur.h) rdpSet('ti_rdp_host',h);
+ if(u!==cur.u) rdpSet('ti_rdp_user',u);
  const url = URL.createObjectURL(new Blob([`full address:s:${h}\r\nusername:s:${u}\r\n`],{type:'application/x-rdp'}));
  const a = Object.assign(document.createElement('a'),{href:url,download:'Conexion_SAP.rdp'});
- document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+ document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
 
 /* ===== EVENTOS ===== */
@@ -276,7 +298,7 @@ $('refresh').onclick = check;
 $('view').onclick = () => { list = !list; st.set('ti_list',list); render(); };
 $('reset').onclick = () => {
  if(!confirm('¿Borrar favoritos, historial de uso y datos de escritorio remoto guardados en este navegador?')) return;
- ['ti_favs','ti_hits','ti_rdp_host','ti_rdp_user','ti_list'].forEach(st.del); favs=[]; hits={}; list=false; render();
+ ['ti_favs','ti_hits','ti_rdp_host','ti_rdp_user','ti_list'].forEach(k=>{ st.del(k); rdpDel(k); }); favs=[]; hits={}; list=false; render();
 };
 
 /* Tema: respeta la preferencia guardada o la del sistema */
@@ -288,4 +310,3 @@ renderNav(); render(); check(); setInterval(check,RECHECK_MS);
 </script>
 </body>
 </html>
-
