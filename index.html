@@ -108,6 +108,7 @@ const REVISION = '16/11/2026';            // Edita esta fecha cuando actualices 
 const RDP = { host: '', user: '' };       // Déjalos vacíos: el navegador los pedirá una vez y los recordará en ese equipo
 const LS = 'https://jlrg2026.github.io/backup/';
 const RECHECK_MS = 5*60*1000;             // Revisión automática del estado
+const PORTAL_TAB = 'portal_backups';      // Pestaña reutilizable del Portal de Backups (evita que pida el código cada vez)
 
 const CATS = {
  ops:['Operación','fa-briefcase'], infra:['Infraestructura','fa-network-wired'], srv:['Servidores','fa-server'],
@@ -140,7 +141,7 @@ const L = [
  {id:'check',n:'Checklist A/B/C',d:'Revisiones periódicas',u:'https://jlrg2026.github.io/checklist/',c:'soporte',i:'fa-list-check',k:'#f97316',p:1},
  {id:'dexterity',n:'Tickets SAP (Dexterity)',d:'Soporte del proveedor SAP',u:'http://soporte.dexterity.com.mx/open.php',c:'soporte',i:'fa-ticket',k:'#6366f1'},
 
- {id:'d-backups',n:'Backups',d:'Dashboard',u:LS,c:'dash',i:'fa-hard-drive',k:'#8b5cf6'},
+ {id:'d-backups',n:'Backups',d:'Dashboard',u:LS,c:'dash',i:'fa-hard-drive',k:'#8b5cf6',a:'portal'},
  {id:'d-correo',n:'Correo electrónico',d:'Dashboard',u:LS+'ad6b5923-0485-4232-94ad-1a45f69d0db9/page/USr9C',c:'dash',i:'fa-envelope',k:'#3b82f6'},
  {id:'d-crm',n:'CRM',d:'Dashboard',u:LS+'c8f9310e-3581-4056-a684-7cdfcacb6350/page/RLWeD?s=tNkzGFHoeD4',c:'dash',i:'fa-handshake',k:'#ec4899'},
  {id:'d-dominios',n:'Dominios',d:'Dashboard',u:'https://jlrg2026.github.io/dominios/',c:'dash',i:'fa-globe',k:'#eab308'},
@@ -261,12 +262,31 @@ function rdp(){
  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
 
+/* ===== PORTAL DE BACKUPS: reutiliza la misma pestaña ===== */
+/* El aviso "Portal de Control de Backups – Código de acceso" lo muestra la página del portal,
+   no este index. Al abrirla siempre en una pestaña con nombre fijo (PORTAL_TAB), la sesión del
+   portal se conserva y el código solo se pide la primera vez (mientras esa pestaña siga abierta),
+   aunque refresques index.htm con F5 o con el botón de refrescar. */
+function openPortal(url){
+ let w = null;
+ try { w = window.open(url, PORTAL_TAB); } catch { w = null; }
+ if(w){ try { w.focus(); } catch {} return; }
+ // Si el navegador bloquea la ventana emergente, abrir en la misma pestaña
+ location.href = url;
+}
+
 /* ===== EVENTOS ===== */
 document.addEventListener('click', e => {
  const lnk = e.target.closest('.lnk');
  if(lnk){
   hits[lnk.dataset.id] = (hits[lnk.dataset.id]||0)+1; st.set('ti_hits',hits);
-  if(lnk.dataset.a==='rdp'){ e.preventDefault(); rdp(); }
+  if(lnk.dataset.a==='rdp'){ e.preventDefault(); rdp(); return; }
+  if(lnk.dataset.a==='portal'){
+   e.preventDefault();
+   const it = L.find(x=>x.id===lnk.dataset.id);
+   if(it) openPortal(it.u);
+   return;
+  }
   return;
  }
  const f = e.target.closest('.fav');
